@@ -15,21 +15,23 @@ class AppButton extends StatelessWidget {
     return ClipRRect(
       borderRadius: BorderRadiusGeometry.circular(30),
       child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-          child: ElevatedButton(
-        onPressed: onTap,
-        style: ElevatedButton.styleFrom(
+        filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+        child: ElevatedButton(
+          onPressed: onTap,
+          style: ElevatedButton.styleFrom(
             backgroundColor: Colors.white.withOpacity(0.15),
             shadowColor: Colors.transparent,
             shape: RoundedRectangleBorder(
-              side: BorderSide(color: AppColors.white, width: 1),
-              borderRadius: BorderRadius.circular(30),),
-            fixedSize: Size(210, 50)),
-        child: Text(
-          text,
-          style: GoogleFonts.workSans(color: Colors.white, fontSize: 20),
-        ),
+              side: BorderSide(color: AppColors.instance.white, width: 1),
+              borderRadius: BorderRadius.circular(30),
+            ),
+            fixedSize: Size(180, 50),
           ),
+          child: Text(
+            text,
+            style: GoogleFonts.workSans(color: Colors.white, fontSize: 20),
+          ),
+        ),
       ),
     );
   }

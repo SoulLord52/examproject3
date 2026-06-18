@@ -1,3 +1,4 @@
+import 'package:exam_project3/src/core/utils/consts/AppRouter.dart';
 import 'package:exam_project3/src/core/utils/consts/AppColors.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -9,11 +10,8 @@ import '../../../core/validators/AppValidators.dart';
 import '../../../core/widget/AppBar.dart';
 import '../../../core/widget/AppButton.dart';
 import '../../../core/widget/CustomTextFormField.dart';
-import '../../home/screens/HomePage.dart';
 import '../cubit/AuthCubit.dart';
 import '../cubit/AuthState.dart';
-import 'ForgotPasswordPage.dart';
-import 'SignUpPage.dart';
 
 class SignIn extends StatefulWidget {
   const SignIn({super.key});
@@ -71,9 +69,9 @@ class _SignInState extends State<SignIn> {
                       ),
                     ),
                   );
-                  Navigator.pushAndRemoveUntil(
+                  AppRouter.pushAndRemoveUntil(
                     context,
-                    MaterialPageRoute(builder: (context) => HomeScreen()),
+                    AppRoutes.setupWelcome,
                     (_) => false,
                   );
                 }
@@ -102,7 +100,7 @@ class _SignInState extends State<SignIn> {
                     ),
                     SizedBox(height: 40),
                     Container(
-                      color: AppColors.purpleAccent,
+                      color: AppColors.instance.purpleAccent,
                       width: double.infinity,
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
@@ -128,12 +126,7 @@ class _SignInState extends State<SignIn> {
                               alignment: Alignment.centerRight,
                               child: TextButton(
                                 onPressed: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => ForgotPassword(),
-                                    ),
-                                  );
+                                  AppRouter.push(context, AppRoutes.forgotPassword);
                                 },
                                 child: Text(
                                   "Forgot Password?",
@@ -183,9 +176,9 @@ class _SignInState extends State<SignIn> {
                             if (user != null) {
                               debugPrint("Success: ${user.email}");
                               if (context.mounted) {
-                                Navigator.pushReplacement(
+                                AppRouter.pushReplacement(
                                   context,
-                                  MaterialPageRoute(builder: (_) => HomeScreen()),
+                                  AppRoutes.home,
                                 );
                               }
                             } else {
@@ -193,10 +186,10 @@ class _SignInState extends State<SignIn> {
                             }
                           },
                           style: OutlinedButton.styleFrom(
-                            backgroundColor: Color(0XFF101622),
+                            backgroundColor: AppColors.instance.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadiusGeometry.circular(20),
-                              side: BorderSide(color: Color(0XFF101622)),
+                              side: BorderSide(color: AppColors.instance.white),
                             ),
                             fixedSize: Size(150, 50),
                           ),
@@ -205,13 +198,13 @@ class _SignInState extends State<SignIn> {
                               Icon(
                                 Icons.account_circle_outlined,
                                 size: 18,
-                                color: AppColors.white,
+                                color: AppColors.instance.black,
                               ),
                               SizedBox(width: 10),
                               Text(
                                 "Google",
                                 style: GoogleFonts.workSans(
-                                  color: Colors.white,
+                                  color: Colors.black,
                                   fontSize: 14,
                                 ),
                               ),
@@ -222,10 +215,10 @@ class _SignInState extends State<SignIn> {
                         OutlinedButton(
                           onPressed: () {},
                           style: OutlinedButton.styleFrom(
-                            backgroundColor: Color(0XFF101622),
+                            backgroundColor: AppColors.instance.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadiusGeometry.circular(20),
-                              side: BorderSide(color: Color(0XFF101622)),
+                              side: BorderSide(color: AppColors.instance.white),
                             ),
                             fixedSize: Size(150, 50),
                           ),
@@ -234,13 +227,13 @@ class _SignInState extends State<SignIn> {
                               Icon(
                                 Icons.facebook,
                                 size: 18,
-                                color: AppColors.white,
+                                color: AppColors.instance.black,
                               ),
                               SizedBox(width: 10),
                               Text(
                                 "Facebook",
                                 style: GoogleFonts.workSans(
-                                  color: Colors.white,
+                                  color: AppColors.instance.black,
                                   fontSize: 14,
                                 ),
                               ),
@@ -255,10 +248,7 @@ class _SignInState extends State<SignIn> {
                       alignment: Alignment.bottomCenter,
                       child: TextButton(
                         onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(builder: (context) => SignUp()),
-                          );
+                          AppRouter.push(context, AppRoutes.signUp);
                         },
                         child: Text(
                           "Don't have an account?",

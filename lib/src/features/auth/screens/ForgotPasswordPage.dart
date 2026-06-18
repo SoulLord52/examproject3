@@ -34,14 +34,14 @@ class _ForgotPasswordState extends State<ForgotPassword> {
           onPressed: () {
             Navigator.pop(context);
           },
-          icon: Icon(Icons.arrow_back_ios_new_outlined, color: AppColors.yellow),
+          icon: Icon(Icons.arrow_back_ios_new_outlined, color: AppColors.instance.yellow),
         ),centerTitle: true,
         backgroundColor: Colors.black,
         title: Text(
           "Forgotten Password",
           style: GoogleFonts.workSans(
             fontSize: 18,
-            color: AppColors.yellow,
+            color: AppColors.instance.yellow,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -105,7 +105,7 @@ class _ForgotPasswordState extends State<ForgotPassword> {
                   ),
                   SizedBox(height: 30),
               Container(
-                color: AppColors.purpleAccent,
+                color: AppColors.instance.purpleAccent,
                 width: double.infinity,
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),

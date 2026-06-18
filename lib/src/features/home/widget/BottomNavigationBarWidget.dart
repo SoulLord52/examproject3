@@ -19,8 +19,8 @@ class _BottomNavigationBarWidgetState extends State<BottomNavigationBarWidget> {
 
   late final List<Widget> _pages = [
     HomeScreen(),
-    Center(child: Text('Search Page is coming soon!', style: GoogleFonts.workSans(fontWeight: FontWeight.bold, fontSize: 20, color: AppColors.white),)),
-    Center(child: Text('Favorites Page is coming soon!', style: GoogleFonts.workSans(fontWeight: FontWeight.bold, fontSize: 20, color: AppColors.white),)),
+    Center(child: Text('Search Page is coming soon!', style: GoogleFonts.workSans(fontWeight: FontWeight.bold, fontSize: 20, color: AppColors.instance.white),)),
+    Center(child: Text('Favorites Page is coming soon!', style: GoogleFonts.workSans(fontWeight: FontWeight.bold, fontSize: 20, color: AppColors.instance.white),)),
     ProfilePage()
   ];
 
@@ -30,7 +30,7 @@ class _BottomNavigationBarWidgetState extends State<BottomNavigationBarWidget> {
       body: _pages[_selectedIndex],
       bottomNavigationBar: Container(
         height: 60,
-        color: AppColors.purpleAccent,
+        color: AppColors.instance.purpleAccent,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
@@ -59,7 +59,7 @@ class _BottomNavigationBarWidgetState extends State<BottomNavigationBarWidget> {
             icon,
             size: 30,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.w100,
-            color: AppColors.white,
+            color: AppColors.instance.white,
           ),
         ],
       ),

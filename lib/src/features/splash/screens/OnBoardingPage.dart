@@ -1,7 +1,7 @@
 import 'dart:ui';
 
+import 'package:exam_project3/src/core/utils/consts/AppRouter.dart';
 import 'package:exam_project3/src/core/utils/consts/AppColors.dart';
-import 'package:exam_project3/src/features/auth/screens/SignUpPage.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -48,13 +48,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       Align(
                         alignment: Alignment.topRight,
                         child: TextButton(
-                          onPressed: () {Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => SignUp()));},
+                          onPressed: () {
+                            AppRouter.pushReplacement(context, AppRoutes.signUp);
+                          },
                           child: Text(
                             "Skip >",
                             style: GoogleFonts.workSans(
                               fontWeight: FontWeight.bold,
                               fontSize: 16,
-                              color: AppColors.yellow,
+                              color: AppColors.instance.yellow,
                             ),
                           ),
                         ),
@@ -63,18 +65,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       Container(
                         padding: EdgeInsets.all(24),
                         decoration: BoxDecoration(
-                          color: AppColors.regular,
+                          color: AppColors.instance.regular,
                           borderRadius: BorderRadius.circular(24),
                         ),
                         child: Column(
                           children: [
-                            Icon(page.icon, color: AppColors.yellow, size: 40),
+                            Icon(page.icon, color: AppColors.instance.yellow, size: 40),
                             SizedBox(height: 16),
                             Text(
                               page.title,
                               textAlign: TextAlign.center,
                               style: GoogleFonts.workSans(
-                                color: AppColors.white,
+                                color: AppColors.instance.white,
                                 fontSize: 24,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -89,8 +91,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   height: 8,
                                   decoration: BoxDecoration(
                                     color: currentIndex == dotIndex
-                                        ? AppColors.white
-                                        : AppColors.white54,
+                                        ? AppColors.instance.white
+                                        : AppColors.instance.white54,
                                     borderRadius: BorderRadius.circular(20),
                                   ),
                                 );
@@ -110,9 +112,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             child: ElevatedButton(
                               onPressed: () {
                                 if (currentIndex == pages.length - 1) {
-                                  Navigator.pushReplacement(
-                                      (context),
-                                    MaterialPageRoute(builder: (context) => SignUp())
+                                  AppRouter.pushReplacement(
+                                    context,
+                                    AppRoutes.signUp,
                                   );
                                 } else {
                                   controller.nextPage(
@@ -126,7 +128,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 shadowColor: Colors.transparent,
                                 elevation: 0,
                                 shape: RoundedRectangleBorder(
-                                  side: BorderSide(color: AppColors.white, width: 1),
+                                  side: BorderSide(color: AppColors.instance.white, width: 1),
                                   borderRadius: BorderRadius.circular(30),
                                 ),
                               ),
@@ -137,7 +139,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 style: GoogleFonts.workSans(
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
-                                  color: AppColors.white,
+                                  color: AppColors.instance.white,
                                 ),
                               ),
                             ),

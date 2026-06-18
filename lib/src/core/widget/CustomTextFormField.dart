@@ -38,20 +38,20 @@ class _CustomTextFieldState extends State<CustomTextField> {
       controller: widget.controller,
       obscureText: widget.isPassword && !isVisible,
       style: GoogleFonts.workSans(
-        color: AppColors.black,
+        color: AppColors.instance.black,
         fontSize: 18,
         fontWeight: FontWeight.bold,
       ),
       decoration: InputDecoration(
         labelText: widget.labelText,
-        labelStyle: GoogleFonts.workSans(color: AppColors.black, fontSize: 14),
+        labelStyle: GoogleFonts.workSans(color: AppColors.instance.black, fontSize: 14),
         hintText: widget.hintText,
-        hintStyle: GoogleFonts.workSans(color: AppColors.black, fontSize: 14),
+        hintStyle: GoogleFonts.workSans(color: AppColors.instance.black, fontSize: 14),
         filled: true,
-        fillColor: AppColors.white,
+        fillColor: AppColors.instance.white,
         contentPadding: EdgeInsets.symmetric(vertical: 18, horizontal: 16),
         prefixIcon: widget.prefixIcon != null
-            ? Icon(widget.prefixIcon, color: AppColors.black, size: 20)
+            ? Icon(widget.prefixIcon, color: AppColors.instance.black, size: 20)
             : null,
         suffixIcon: widget.isPassword
             ? IconButton(
@@ -62,7 +62,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
           },
           icon: Icon(
             isVisible ? Icons.visibility : Icons.visibility_off,
-            color: AppColors.black,
+            color: AppColors.instance.black,
             size: 20,
           ),
         )

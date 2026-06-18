@@ -1,10 +1,9 @@
 import 'dart:async';
 
+import 'package:exam_project3/src/core/utils/consts/AppRouter.dart';
+import 'package:exam_project3/src/core/utils/consts/AppColors.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-
-import '../../../core/utils/consts/AppColors.dart';
-import 'OnBoardingPage.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -21,12 +20,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
     Future.delayed( Duration(seconds: 3), () {
       if (mounted) {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(
-            builder: (_) => OnboardingScreen(),
-          ),
-        );
+        AppRouter.pushReplacement(context, AppRoutes.onboarding);
       }
     });
   }
@@ -52,7 +46,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   style: GoogleFonts.workSans(
                     fontWeight: FontWeight.bold,
                     fontSize: 20,
-                    color: AppColors.yellow,
+                    color: AppColors.instance.yellow,
                   ),
                 ),
 

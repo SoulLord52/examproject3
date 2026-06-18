@@ -4,15 +4,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:toastification/toastification.dart';
 import '../../../core/service/GoogleService.dart';
+import '../../../core/utils/consts/AppRouter.dart';
 import '../../../core/utils/consts/AppColors.dart';
 import '../../../core/validators/AppValidators.dart';
 import '../../../core/widget/AppBar.dart';
 import '../../../core/widget/AppButton.dart';
 import '../../../core/widget/CustomTextFormField.dart';
-import '../../home/screens/HomePage.dart';
 import '../cubit/AuthCubit.dart';
 import '../cubit/AuthState.dart';
-import 'SignInPage.dart';
 
 class SignUp extends StatefulWidget {
   const SignUp({super.key});
@@ -67,16 +66,17 @@ class _SignUpState extends State<SignUp> {
                       ),
                     ),
                   );
-                  Navigator.pushAndRemoveUntil(
+                  AppRouter.pushAndRemoveUntil(
                     context,
-                    MaterialPageRoute(builder: (context) => HomeScreen()),
-                        (_) => false,
+                    AppRoutes.setupWelcome,
+                    (_) => false,
                   );
                 }
               },
               builder: (context, state) {
                 return Column(
                   children: [
+                    SizedBox(height: 50,),
                     Text(
                       "Let's start!",
                       style: GoogleFonts.workSans(
@@ -87,10 +87,10 @@ class _SignUpState extends State<SignUp> {
                     ),
                     SizedBox(height: 15),
                   Container(
-                      color: AppColors.purpleAccent,
+                      color: AppColors.instance.purpleAccent,
                       width: double.infinity,
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
                         child: Column(
                           children: [
                     CustomTextField(
@@ -168,9 +168,9 @@ class _SignUpState extends State<SignUp> {
                             if (user != null) {
                               debugPrint("Success: ${user.email}");
                               if (context.mounted) {
-                                Navigator.pushReplacement(
+                                AppRouter.pushReplacement(
                                   context,
-                                  MaterialPageRoute(builder: (_) => HomeScreen()),
+                                  AppRoutes.home,
                                 );
                               }
                             } else {
@@ -178,21 +178,21 @@ class _SignUpState extends State<SignUp> {
                             }
                           },
                           style: OutlinedButton.styleFrom(
-                            backgroundColor: Color(0XFF101622),
+                            backgroundColor: AppColors.instance.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadiusGeometry.circular(20),
-                              side: BorderSide(color: Color(0XFF101622)),
+                              side: BorderSide(color: AppColors.instance.white),
                             ),
                             fixedSize: Size(150, 50),
                           ),
                           child: Row(
                             children: [
-                              Icon(Icons.account_circle_outlined, size: 18, color: AppColors.white,),
+                              Icon(Icons.account_circle_outlined, size: 18, color: AppColors.instance.black,),
                               SizedBox(width: 10),
                               Text(
                                 "Google",
                                 style: GoogleFonts.workSans(
-                                  color: Colors.white,
+                                  color: AppColors.instance.black,
                                   fontSize: 14,
                                 ),
                               ),
@@ -203,21 +203,21 @@ class _SignUpState extends State<SignUp> {
                         OutlinedButton(
                           onPressed: () {},
                           style: OutlinedButton.styleFrom(
-                            backgroundColor: Color(0XFF101622),
+                            backgroundColor: AppColors.instance.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadiusGeometry.circular(20),
-                              side: BorderSide(color: Color(0XFF101622)),
+                              side: BorderSide(color: AppColors.instance.white),
                             ),
                             fixedSize: Size(150, 50),
                           ),
                           child: Row(
                             children: [
-                              Icon(Icons.facebook, size: 18, color: AppColors.white,),
+                              Icon(Icons.facebook, size: 18, color: AppColors.instance.black,),
                               SizedBox(width: 10),
                               Text(
                                 "Facebook",
                                 style: GoogleFonts.workSans(
-                                  color: Colors.white,
+                                  color: AppColors.instance.black,
                                   fontSize: 14,
                                 ),
                               ),
@@ -232,10 +232,7 @@ class _SignUpState extends State<SignUp> {
                       alignment: Alignment.bottomCenter,
                       child: TextButton(
                         onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(builder: (context) => SignIn()),
-                          );
+                          AppRouter.push(context, AppRoutes.signIn);
                         },
                         child: Text(
                           "Already have an account?",

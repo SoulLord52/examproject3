@@ -26,9 +26,7 @@ class HomeCubit extends Cubit<HomeState> {
     try {
       Query query = FirebaseFirestore.instance
           .collection('fitness')
-          .orderBy('createdAt', descending: true)
           .limit(limit);
-
       if (lastDocument != null) {
         query = query.startAfterDocument(lastDocument!);
       }
@@ -50,22 +48,22 @@ class HomeCubit extends Cubit<HomeState> {
 
       lastDocument = snapshot.docs.last;
 
-      final newTasks = snapshot.docs.map((doc) {
+      final newExercises = snapshot.docs.map((doc) {
         return FitnessModel.fromJson(
           doc.data() as Map<String, dynamic>,
           doc.id,
         );
       }).toList();
 
-      final updatedTasks = [
+      final updatedExercises = [
         ...state.exercises,
-        ...newTasks,
+        ...newExercises,
       ];
 
       emit(
         HomeState(
           status: HomeStatus.success,
-          exercises: updatedTasks,
+          exercises: updatedExercises,
           isLoading: false,
         ),
       );

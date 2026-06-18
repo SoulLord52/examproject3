@@ -1,4 +1,4 @@
-
+import 'package:exam_project3/src/core/utils/consts/AppRouter.dart';
 import 'package:exam_project3/src/core/utils/consts/AppColors.dart';
 import 'package:exam_project3/src/features/home/widget/BottomNavigationBarWidget.dart';
 import 'package:exam_project3/src/features/splash/screens/SplashScreen.dart';
@@ -11,16 +11,21 @@ import 'package:exam_project3/src/features/home/cubit/HomeCubit.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../firebase_options.dart';
+import 'package:exam_project3/src/features/setup/cubit/SetUpCubit.dart';
 
-void main() async{
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  runApp(MultiBlocProvider(
+  runApp(
+    MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => AuthCubit()),
+        BlocProvider(create: (context) => SetupCubit()),
         BlocProvider(create: (context) => HomeCubit()..loadExercises(limit: 5)),
       ],
-      child: const MyApp()));
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -29,21 +34,21 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return StreamBuilder(
-        stream: FirebaseAuth.instance.authStateChanges(),
-        builder: (context, snap) {
-          return ToastificationWrapper(
-            child: MaterialApp(
-              title: 'Exam Project 3',
-              debugShowCheckedModeBanner: false,
-              theme: ThemeData(
-                  scaffoldBackgroundColor: AppColors.black,
-                  colorScheme: ColorScheme.light()
-              ),
-              home: snap.hasData ? BottomNavigationBarWidget() : SplashScreen(),
+      stream: FirebaseAuth.instance.authStateChanges(),
+      builder: (context, snap) {
+        return ToastificationWrapper(
+          child: MaterialApp(
+            title: 'Exam Project 3',
+            debugShowCheckedModeBanner: false,
+            onGenerateRoute: AppRouter.onGenerateRoute,
+            theme: ThemeData(
+              scaffoldBackgroundColor: AppColors.instance.black,
+              colorScheme: ColorScheme.light(),
             ),
-          );
-        }
+            home: snap.hasData ? const BottomNavigationBarWidget() : const SplashScreen(),
+          ),
+        );
+      },
     );
   }
 }
-
