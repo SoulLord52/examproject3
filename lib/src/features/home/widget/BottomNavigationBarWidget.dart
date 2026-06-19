@@ -1,3 +1,4 @@
+import 'package:exam_project3/src/features/favorites/screens/FavoritesPage.dart';
 import 'package:exam_project3/src/features/profile/screens/ProfilePage.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -20,7 +21,7 @@ class _BottomNavigationBarWidgetState extends State<BottomNavigationBarWidget> {
   late final List<Widget> _pages = [
     HomeScreen(),
     Center(child: Text('Search Page is coming soon!', style: GoogleFonts.workSans(fontWeight: FontWeight.bold, fontSize: 20, color: AppColors.instance.white),)),
-    Center(child: Text('Favorites Page is coming soon!', style: GoogleFonts.workSans(fontWeight: FontWeight.bold, fontSize: 20, color: AppColors.instance.white),)),
+    FavoritesPage(),
     ProfilePage()
   ];
 

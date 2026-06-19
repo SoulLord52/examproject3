@@ -112,7 +112,7 @@ class _SetupScreenState extends State<SetupScreen> {
           print('Navigation: Onboarding complete, going to home screen');
           AppRouter.pushAndRemoveUntil(
             context,
-            AppRoutes.home,
+            AppRoutes.bottomNav,
             (route) => false,
           );
         } catch (error) {

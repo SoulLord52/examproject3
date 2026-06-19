@@ -1,7 +1,6 @@
 import 'package:exam_project3/src/features/setup/widget/SardorKekirdi.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../core/widget/AppButton.dart';
 import '../cubit/SetUpCubit.dart';
 import '../widget/ChooseWeightWidget.dart';
@@ -44,7 +43,7 @@ class WeightScreenState extends State<WeightScreen> {
           },
         ),
         Spacer(),
-        AppButton(text: widget.buttonText, onTap: widget.onContinue),
+        Center(child: AppButton(text: widget.buttonText, onTap: widget.onContinue)),
         SizedBox(height: Constants.sectionSpacing),
       ],
     );

@@ -1,4 +1,5 @@
 import 'package:bloc/bloc.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import "package:firebase_auth/firebase_auth.dart";
 
 import 'AuthState.dart';
@@ -8,7 +9,7 @@ class AuthCubit extends Cubit<AuthState> {
 
   AuthCubit() : super(AuthInitial());
 
-  Future<void> signUp({required String email, required String password}) async {
+  Future<void> signUp({required String email, required String password, required String fullName}) async {
     emit(AuthLoading());
     try {
       final result = await FirebaseAuth.instance.createUserWithEmailAndPassword(
@@ -16,6 +17,17 @@ class AuthCubit extends Cubit<AuthState> {
         password: password,
       );
       if (result.user != null) {
+        await FirebaseFirestore.instance
+            .collection('users')
+            .doc(result.user!.uid)
+            .set({
+          'uid': result.user!.uid,
+          'fullName': fullName,
+          'email': email,
+          'createdAt': FieldValue.serverTimestamp(),
+        });
+      }
+        if (result.user != null) {
         emit(AuthLoaded());
       } else {
         emit(AuthError(message: 'Something went wrong !'));

@@ -1,8 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
-
 import '../../../core/utils/consts/AppColors.dart';
+import '../cubit/HomeCubit.dart';
 
 class WorkoutCard extends StatefulWidget {
   const WorkoutCard({
@@ -11,18 +12,20 @@ class WorkoutCard extends StatefulWidget {
     required this.image,
     required this.duration,
     required this.kcal,
+    required this.isFavorite,
+    required this.id,
   });
   final String title;
   final String image;
   final String duration;
   final String kcal;
-
+  final bool isFavorite;
+  final String id;
   @override
   State<WorkoutCard> createState() => _WorkoutCardState();
 }
 
 class _WorkoutCardState extends State<WorkoutCard> {
-  bool _isStarred = false;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -52,18 +55,19 @@ class _WorkoutCardState extends State<WorkoutCard> {
               Positioned(
                 top: 10,
                 right: 10,
-                child: IconButton(
-                      onPressed: () {
-                        setState(() {
-                          _isStarred = !_isStarred;
-                        });
-                      },
-                      icon: Icon(
-                        _isStarred ? CupertinoIcons.star_fill : CupertinoIcons.star,
-                        color: AppColors.instance.yellow,
-                      ),
-                )
-              ),
+                  child: IconButton(
+                    onPressed: () {
+                      context.read<HomeCubit>().changeFavoriteStatus(
+                        docId: widget.id,
+                        currentStatus: widget.isFavorite,
+                      );
+                    },
+                    icon: Icon(
+                      widget.isFavorite ? CupertinoIcons.star_fill : CupertinoIcons.star,
+                      color: AppColors.instance.yellow,
+                    ),
+                  ),
+                ),
             ],
           ),
           Padding(

@@ -4,13 +4,14 @@ class FitnessModel {
   final String image;
   final String duration;
   final String kcal;
-
+  final bool isFavorite;
   FitnessModel({
     required this.id,
     required this.title,
     required this.image,
     required this.duration,
     required this.kcal,
+    required this.isFavorite,
   });
 
   factory FitnessModel.fromJson(
@@ -18,6 +19,7 @@ class FitnessModel {
       String id,
       ) {
     return FitnessModel(
+      isFavorite: json['isFavorite'] ?? false,
       id: id,
       title: json['title'] ?? '',
       image: json['image'] ?? '',
@@ -28,6 +30,7 @@ class FitnessModel {
 
   Map<String, dynamic> toJson() {
     return {
+      'isFavorite': isFavorite,
       'title': title,
       'image': image,
       'duration': duration,
@@ -36,6 +39,7 @@ class FitnessModel {
   }
 
   FitnessModel copyWith({
+    bool? isFavorite,
     String? id,
     String? title,
     String? image,
@@ -43,6 +47,7 @@ class FitnessModel {
     String? kcal,
   }) {
     return FitnessModel(
+      isFavorite: isFavorite ?? this.isFavorite,
       id: id ?? this.id,
       title: title ?? this.title,
       image: image ?? this.image,

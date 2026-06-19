@@ -92,4 +92,31 @@ class HomeCubit extends Cubit<HomeState> {
 
     await loadExercises(limit: 5);
   }
+  Future<void> changeFavoriteStatus({required String docId, required bool currentStatus}) async {
+    try {
+      bool newStatus = !currentStatus;
+
+      final updatedList = state.exercises.map((workout) {
+        if (workout.id == docId) {
+          return workout.copyWith(isFavorite: newStatus);
+        }
+        return workout;
+      }).toList();
+
+      emit(HomeState(
+        status: state.status,
+        exercises: updatedList,
+        isLoading: state.isLoading,
+      ));
+
+      await FirebaseFirestore.instance
+          .collection('fitness')
+          .doc(docId)
+          .update({'isFavorite': newStatus});
+
+    } catch (e) {
+      print("Ошибка при переключении избранного: $e");
+    }
+  }
+
 }

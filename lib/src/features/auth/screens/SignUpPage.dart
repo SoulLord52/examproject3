@@ -24,14 +24,14 @@ class _SignUpState extends State<SignUp> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _confirmPasswordController = TextEditingController();
-  final TextEditingController _phoneNumberController = TextEditingController();
+  final TextEditingController _fullNameController = TextEditingController();
   final formKey = GlobalKey<FormState>();
 
   @override
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
-    _phoneNumberController.dispose();
+    _fullNameController.dispose();
     _confirmPasswordController.dispose();
     super.dispose();
   }
@@ -94,19 +94,19 @@ class _SignUpState extends State<SignUp> {
                         child: Column(
                           children: [
                     CustomTextField(
-                      hintText: 'Enter your email!',
+                      hintText: 'Enter your full name!',
+                      labelText: 'Full Name',
+                      controller: _fullNameController,
+                      prefixIcon: CupertinoIcons.person,
+                      validator: Validators.required,
+                    ),
+                    SizedBox(height: 15),
+                    CustomTextField(
+                      hintText: 'Enter your email',
                       labelText: 'Email',
                       controller: _emailController,
                       prefixIcon: CupertinoIcons.mail,
                       validator: Validators.email,
-                    ),
-                    SizedBox(height: 15),
-                    CustomTextField(
-                      hintText: 'Enter your phone number!',
-                      labelText: 'Phone Number',
-                      controller: _phoneNumberController,
-                      prefixIcon: CupertinoIcons.phone,
-                      validator: Validators.required,
                     ),
                     SizedBox(height: 15),
                     CustomTextField(
@@ -142,6 +142,7 @@ class _SignUpState extends State<SignUp> {
                           return;
                         }
                         context.read<AuthCubit>().signUp(
+                          fullName: _fullNameController.text,
                           email: _emailController.text,
                           password: _passwordController.text,
                         );

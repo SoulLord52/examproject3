@@ -1,6 +1,7 @@
 import 'package:exam_project3/src/core/utils/consts/AppRouter.dart';
 import 'package:exam_project3/src/core/utils/consts/AppColors.dart';
 import 'package:exam_project3/src/features/home/widget/BottomNavigationBarWidget.dart';
+import 'package:exam_project3/src/features/profile/cubit/ProfileCubit.dart';
 import 'package:exam_project3/src/features/splash/screens/SplashScreen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
@@ -21,6 +22,7 @@ void main() async {
       providers: [
         BlocProvider(create: (context) => AuthCubit()),
         BlocProvider(create: (context) => SetupCubit()),
+        BlocProvider(create: (context) => ProfileCubit()),
         BlocProvider(create: (context) => HomeCubit()..loadExercises(limit: 5)),
       ],
       child: const MyApp(),
@@ -45,7 +47,8 @@ class MyApp extends StatelessWidget {
               scaffoldBackgroundColor: AppColors.instance.black,
               colorScheme: ColorScheme.light(),
             ),
-            home: snap.hasData ? const BottomNavigationBarWidget() : const SplashScreen(),
+            home: snap.hasData? BottomNavigationBarWidget() : SplashScreen(),
+            initialRoute: snap.hasData? AppRoutes.bottomNav : AppRoutes.splash,
           ),
         );
       },
